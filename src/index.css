@@ -13,12 +13,12 @@
   }
 
   ::selection {
-    background: #d97a34;
+    background: #ffffff;
     color: #0a0a0b;
   }
 
   :focus-visible {
-    outline: 1px solid #d97a34;
+    outline: 1px solid #ffffff;
     outline-offset: 3px;
   }
 }
@@ -41,5 +41,11 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body {
+    cursor: none;
   }
 }

@@ -22,14 +22,16 @@ export function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-hairline bg-ink/95 backdrop-blur-sm' : 'bg-transparent'
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+      <nav
+        className={`flex w-full max-w-5xl items-center justify-between rounded-full border px-6 py-3 backdrop-blur-xl transition-all duration-300 md:px-8 ${
+          scrolled
+            ? 'border-paper/15 bg-ink/60 shadow-[0_8px_30px_rgba(0,0,0,0.3)]'
+            : 'border-paper/10 bg-ink/30'
+        }`}
+      >
         <a href="#top" className="font-serif text-lg tracking-tight text-paper">
-          Keerthi
+          SG
         </a>
         <ul className="hidden gap-8 sm:flex">
           {links.map((l) => (
@@ -84,12 +86,6 @@ function HeroInner({ graphProgress }: { graphProgress: number }) {
           variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
           className="pointer-events-auto"
         >
-          <motion.p
-            variants={heroChild}
-            className="font-mono text-xs uppercase tracking-[0.2em] text-muted"
-          >
-            Visakhapatnam, India — open to SDE-1 roles
-          </motion.p>
           <motion.h1
             variants={heroChild}
             className="text-balance mt-6 font-serif text-5xl font-light leading-[1.05] tracking-tight text-paper sm:text-6xl md:text-7xl lg:text-8xl"
@@ -100,7 +96,7 @@ function HeroInner({ graphProgress }: { graphProgress: number }) {
             Backend &amp; Distributed Systems Engineer
           </motion.p>
           <motion.p variants={heroChild} className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-            B.Tech, NIT Rourkela — building serverless pipelines, CI/CD systems, and real-time
+            B.Tech, NIT Rourkela. Building serverless pipelines, CI/CD systems, and real-time
             backends.
           </motion.p>
           <motion.div variants={heroChild} className="mt-10 flex gap-8">

@@ -1,5 +1,5 @@
 import { motion, type Variants } from 'framer-motion';
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -47,5 +47,38 @@ export function Section({ id, number, title, children, className = '' }: Section
         {children}
       </motion.div>
     </section>
+  );
+}
+
+/** Subtle 3D tilt following the cursor, spring-damped back to rest. */
+export function TiltCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [transform, setTransform] = useState('');
+
+  const onMove = (e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTransform(`perspective(1200px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`);
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={() => setTransform('')}
+      style={{ transform, transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }}
+      className={className}
+    >
+      {children}
+    </div>
   );
 }

@@ -8,7 +8,7 @@ export default {
         surface: '#141416',
         paper: '#EDEDE6',
         muted: '#8C8C86',
-        ember: '#D97A34',
+        ember: '#FFFFFF',
         graphite: '#3A3F47',
         hairline: '#1F1F22',
       },

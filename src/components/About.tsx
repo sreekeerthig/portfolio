@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Section, childVariants } from './Section';
+import { Section, TiltCard, childVariants } from './Section';
 
 const coursework = [
   'Data Structures & Algorithms',
@@ -11,57 +11,70 @@ const coursework = [
 ];
 
 const competitive = [
-  { site: 'Codeforces', title: 'Specialist' },
-  { site: 'CodeChef', title: '4-star' },
-  { site: 'LeetCode', title: 'Knight' },
+  { site: 'Codeforces', title: 'Specialist', href: 'https://codeforces.com/profile/Keerthi21' },
+  { site: 'CodeChef', title: '4-star', href: 'https://www.codechef.com/users/keerthi215' },
+  { site: 'LeetCode', title: 'Knight', href: 'https://leetcode.com/u/keerthi_54/' },
 ];
 
 export default function About() {
   return (
     <Section id="about" number="01 / About">
-      <div className="grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <motion.p variants={childVariants} className="text-lg leading-relaxed text-paper/90">
-            2026 B.Tech graduate in Electrical Engineering from NIT Rourkela (Nov 2022 – May 2026),
-            working on backend systems — serverless pipelines, CI/CD automation, and real-time
-            services.
-          </motion.p>
-          <motion.p variants={childVariants} className="mt-6 text-base leading-relaxed text-muted">
-            AWS Certified Cloud Practitioner (2026). Core stack: Python, C++, SQL, FastAPI,
-            PostgreSQL, SQLAlchemy, AWS.
-          </motion.p>
+      <div className="grid gap-5 md:grid-cols-12">
+        <motion.div variants={childVariants} className="md:col-span-8">
+          <TiltCard className="group h-full">
+            <div className="h-full border border-hairline bg-surface p-8 transition-colors duration-300 group-hover:border-ember/40 md:p-10">
+              <p className="text-lg leading-relaxed text-paper/90">
+                2026 B.Tech graduate in Electrical Engineering from NIT Rourkela (Nov 2022 to May
+                2026), working on backend systems: serverless pipelines, CI/CD automation, and
+                real-time services.
+              </p>
+              <p className="mt-6 text-base leading-relaxed text-muted">
+                AWS Certified Cloud Practitioner (2026). Core stack: Python, C++, SQL, FastAPI,
+                PostgreSQL, SQLAlchemy, AWS.
+              </p>
 
-          <motion.h3
-            variants={childVariants}
-            className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-muted"
-          >
-            Coursework
-          </motion.h3>
-          <motion.ul variants={childVariants} className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            {coursework.map((c) => (
-              <li key={c} className="text-sm text-paper/80">
-                {c}
-              </li>
-            ))}
-          </motion.ul>
-        </div>
+              <h3 className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                Coursework
+              </h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {coursework.map((c) => (
+                  <li
+                    key={c}
+                    className="rounded-full border border-hairline bg-ink px-3 py-1.5 font-mono text-xs text-paper/85 transition-all duration-200 hover:border-paper hover:bg-paper hover:text-ink"
+                  >
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </TiltCard>
+        </motion.div>
 
-        <div className="md:col-span-4 md:col-start-9">
-          <motion.h3
-            variants={childVariants}
-            className="font-mono text-xs uppercase tracking-[0.2em] text-muted"
-          >
-            Competitive programming
-          </motion.h3>
-          <motion.dl variants={childVariants} className="mt-4 divide-y divide-hairline border-y border-hairline">
-            {competitive.map((c) => (
-              <div key={c.site} className="flex items-baseline justify-between py-3">
-                <dt className="text-sm text-muted">{c.site}</dt>
-                <dd className="font-mono text-sm text-paper">{c.title}</dd>
+        <motion.div variants={childVariants} className="md:col-span-4">
+          <TiltCard className="group h-full">
+            <div className="flex h-full flex-col border border-hairline bg-surface p-8 transition-colors duration-300 group-hover:border-ember/40">
+              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                Competitive programming
+              </h3>
+              <div className="mt-6 flex flex-1 flex-col justify-between divide-y divide-hairline">
+                {competitive.map((c) => (
+                  <a
+                    key={c.site}
+                    href={c.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/link flex items-baseline justify-between py-4 first:pt-0"
+                  >
+                    <dt className="text-sm text-muted group-hover/link:text-paper">{c.site}</dt>
+                    <dd className="font-serif text-xl text-paper group-hover/link:text-ember">
+                      {c.title}
+                    </dd>
+                  </a>
+                ))}
               </div>
-            ))}
-          </motion.dl>
-        </div>
+            </div>
+          </TiltCard>
+        </motion.div>
       </div>
     </Section>
   );

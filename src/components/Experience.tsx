@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Section, childVariants } from './Section';
+import { Section, TiltCard, childVariants } from './Section';
 
 const bullets = [
   'Diagnosed and resolved UI inconsistencies, backend issues, and rendering problems to improve application reliability.',
@@ -10,24 +10,31 @@ const bullets = [
 export default function Experience() {
   return (
     <Section id="experience" number="02 / Experience" title="Where I've worked">
-      <div className="grid gap-8 md:grid-cols-12">
-        <motion.div variants={childVariants} className="md:col-span-3">
-          <p className="font-mono text-sm text-ember">Jan 2026 – May 2026</p>
-        </motion.div>
-        <div className="md:col-span-9">
-          <motion.h3 variants={childVariants} className="font-serif text-2xl text-paper">
-            SDE Intern — Fluentgrid Limited
-          </motion.h3>
-          <motion.ul variants={childVariants} className="mt-6 space-y-4 border-l border-hairline pl-6">
-            {bullets.map((b, i) => (
-              <li key={i} className="relative text-base leading-relaxed text-muted">
-                <span className="absolute -left-[27px] top-2.5 h-1.5 w-1.5 rounded-full bg-graphite" />
-                {b}
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-      </div>
+      <motion.div variants={childVariants}>
+        <TiltCard className="group">
+          <div className="border border-hairline bg-surface p-8 transition-colors duration-300 group-hover:border-ember/40 md:p-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h3 className="font-serif text-2xl text-paper md:text-3xl">
+                SDE Intern, <span className="text-ember">Fluentgrid Limited</span>
+              </h3>
+              <p className="font-mono text-sm text-muted">Jan 2026 – May 2026</p>
+            </div>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {bullets.map((b, i) => (
+                <li
+                  key={i}
+                  className="border border-hairline bg-ink/40 p-5 text-sm leading-relaxed text-muted"
+                >
+                  <span className="mb-3 block font-mono text-xs text-ember">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </TiltCard>
+      </motion.div>
     </Section>
   );
 }

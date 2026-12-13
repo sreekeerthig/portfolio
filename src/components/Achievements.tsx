@@ -28,20 +28,23 @@ const stats = [
   {
     platform: 'Codeforces',
     metric: '1544',
-    label: 'Rating — Specialist',
+    label: 'Rating: Specialist',
     extra: 'Rank 117 in a global contest',
+    href: 'https://codeforces.com/profile/Keerthi21',
   },
   {
     platform: 'CodeChef',
     metric: '1813',
-    label: 'Rating — 4-star (Top 2%)',
+    label: 'Rating: 4-star (Top 2%)',
     extra: 'Top 20 in national contests',
+    href: 'https://www.codechef.com/users/keerthi215',
   },
   {
     platform: 'LeetCode',
     metric: '499',
     label: 'Knight level',
     extra: 'Rank 499 in a global contest',
+    href: 'https://leetcode.com/u/keerthi_54/',
   },
 ];
 
@@ -50,14 +53,23 @@ export default function Achievements() {
     <Section id="achievements" number="04 / Achievements" title="Competitive programming">
       <div className="grid gap-px bg-hairline md:grid-cols-3">
         {stats.map((s) => (
-          <motion.div key={s.platform} variants={childVariants} className="bg-ink p-8 md:p-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{s.platform}</p>
+          <motion.a
+            key={s.platform}
+            href={s.href}
+            target="_blank"
+            rel="noreferrer"
+            variants={childVariants}
+            className="group bg-ink p-8 transition-colors duration-300 hover:bg-surface md:p-10"
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted group-hover:text-paper">
+              {s.platform}
+            </p>
             <p className="mt-6 font-mono text-6xl font-medium tracking-tight text-paper md:text-7xl">
               <CountUp to={Number(s.metric.replace(/,/g, ''))} />
             </p>
             <p className="mt-4 text-sm text-paper/85">{s.label}</p>
             <p className="mt-1 text-sm text-muted">{s.extra}</p>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
     </Section>

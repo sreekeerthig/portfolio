@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { graph, buildEdgeGeometry, NODE_COUNT } from './graphData';
 
-const EMBER = '#D97A34';
+const EMBER = '#FFFFFF';
 const GRAPHITE = '#3A3F47';
 
 interface PacketsProps {
