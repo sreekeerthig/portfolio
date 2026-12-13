@@ -61,19 +61,34 @@ const featured: Featured[] = [
 
 function ProjectRow({ project, isOpen, onToggle }: { project: Featured; isOpen: boolean; onToggle: () => void }) {
   return (
-    <motion.div variants={childVariants} className="border-b border-hairline">
-      <button
-        onClick={onToggle}
-        className="group flex w-full items-center gap-6 py-8 text-left transition-colors md:py-10"
-      >
-        <span className="font-mono text-xs text-muted md:text-sm">{project.index}</span>
-        <h3 className="flex-1 font-serif text-3xl tracking-tight text-paper transition-colors group-hover:text-ember md:text-5xl lg:text-6xl">
+    <motion.div
+      variants={childVariants}
+      className={`group/row relative border-b border-hairline transition-colors ${isOpen ? 'bg-paper/[0.03]' : 'hover:bg-paper/[0.02]'}`}
+    >
+      <motion.span
+        aria-hidden
+        animate={{ opacity: isOpen ? 1 : 0 }}
+        transition={{ duration: 0.4, ease: EASE }}
+        className="pointer-events-none absolute -left-2 top-0 bottom-0 w-[2px] bg-ember md:-left-4"
+      />
+      <button onClick={onToggle} className="relative flex w-full items-center gap-6 px-2 py-8 text-left md:px-4 md:py-10">
+        <span
+          className={`font-mono text-xs transition-colors md:text-sm ${isOpen ? 'text-ember' : 'text-muted group-hover/row:text-paper/70'}`}
+        >
+          {project.index}
+        </span>
+        <h3 className="flex-1 font-serif text-3xl tracking-tight text-paper transition-colors group-hover/row:text-ember md:text-5xl lg:text-6xl">
           {project.name}
         </h3>
+        <span className="hidden font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-opacity md:inline md:opacity-0 md:group-hover/row:opacity-100">
+          {isOpen ? 'close' : 'view'}
+        </span>
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.3, ease: EASE }}
-          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-hairline text-xl text-paper md:h-12 md:w-12"
+          className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border text-xl transition-colors md:h-12 md:w-12 ${
+            isOpen ? 'border-ember text-ember' : 'border-hairline text-paper group-hover/row:border-paper/40'
+          }`}
         >
           +
         </motion.span>
@@ -87,15 +102,16 @@ function ProjectRow({ project, isOpen, onToggle }: { project: Featured; isOpen: 
             transition={{ duration: 0.4, ease: EASE }}
             className="overflow-hidden"
           >
-            <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-10 md:pb-14">
+            <div className="grid gap-8 px-2 pb-10 md:grid-cols-12 md:gap-10 md:px-4 md:pb-16">
               <p className="font-serif text-xl italic text-paper/80 md:col-span-4">
                 {project.tagline}
               </p>
               <div className="md:col-span-8">
                 <ul className="space-y-3">
                   {project.bullets.map((b, i) => (
-                    <li key={i} className="text-sm leading-relaxed text-muted md:text-base">
-                      {b}
+                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-muted md:text-base">
+                      <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-ember/70" />
+                      <span>{b}</span>
                     </li>
                   ))}
                 </ul>
@@ -103,7 +119,7 @@ function ProjectRow({ project, isOpen, onToggle }: { project: Featured; isOpen: 
                   {project.stack.map((s) => (
                     <span
                       key={s}
-                      className="rounded-full border border-hairline px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted"
+                      className="rounded-full border border-hairline px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted transition-colors hover:border-ember/50 hover:text-ember"
                     >
                       {s}
                     </span>
