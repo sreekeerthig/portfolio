@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { Section, TiltCard, childVariants } from './Section';
 
 const bullets = [
-  'Diagnosed and resolved UI inconsistencies, backend issues, and rendering problems to improve application reliability.',
-  'Analyzed API responses and data flow to identify and resolve integration issues between frontend and backend components.',
-  'Tested fixes across environments, reported issues, and verified functional correctness before deployment.',
+  'Tracked down UI and rendering bugs that were quietly breaking things for users, then fixed them at the root.',
+  'Spent a lot of time in the gap between frontend and backend, tracing bad API responses back to what was actually causing them.',
+  'Owned the handoff before deployment: rechecked fixes across environments so nothing shipped broken.',
 ];
 
 export default function Experience() {

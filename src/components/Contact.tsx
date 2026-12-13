@@ -8,7 +8,7 @@ const CALENDLY_URL = 'https://calendly.com/sreekeerthig04/30min';
 const links = [
   { icon: Mail, label: 'Email', value: 'sreekeerthig04@gmail.com', href: 'mailto:sreekeerthig04@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+91 9177034233', href: 'tel:+919177034233' },
-  { icon: Github, label: 'GitHub', value: 'github.com/Keerthi', href: 'https://github.com/Keerthi' },
+  { icon: Github, label: 'GitHub', value: 'github.com/Keerthi421', href: 'https://github.com/Keerthi421' },
 ];
 
 function CalendlyWidget() {

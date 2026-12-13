@@ -96,19 +96,21 @@ function HeroInner({ graphProgress }: { graphProgress: number }) {
             Backend &amp; Distributed Systems Engineer
           </motion.p>
           <motion.p variants={heroChild} className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-            B.Tech, NIT Rourkela. Building serverless pipelines, CI/CD systems, and real-time
-            backends.
+            I build serverless pipelines, CI/CD systems, and real-time backends that hold up
+            under load.
           </motion.p>
-          <motion.div variants={heroChild} className="mt-10 flex gap-8">
+          <motion.div variants={heroChild} className="mt-10 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="font-mono text-sm text-ember underline-offset-8 transition-colors hover:text-paper hover:underline"
+              className="rounded-full border border-paper bg-paper px-6 py-3 font-mono text-sm text-ink transition-colors hover:bg-transparent hover:text-paper"
             >
               View Projects →
             </a>
             <a
-              href="#contact"
-              className="font-mono text-sm text-paper underline-offset-8 transition-colors hover:text-ember hover:underline"
+              href="/Sree_Keerthi_Gattu_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-paper/40 px-6 py-3 font-mono text-sm text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
             >
               Resume ↓
             </a>

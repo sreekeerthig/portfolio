@@ -24,13 +24,14 @@ export default function About() {
           <TiltCard className="group h-full">
             <div className="h-full border border-hairline bg-surface p-8 transition-colors duration-300 group-hover:border-ember/40 md:p-10">
               <p className="text-lg leading-relaxed text-paper/90">
-                2026 B.Tech graduate in Electrical Engineering from NIT Rourkela (Nov 2022 to May
-                2026), working on backend systems: serverless pipelines, CI/CD automation, and
-                real-time services.
+                I graduated with a B.Tech in Electrical Engineering from NIT Rourkela in 2026, but
+                most of my time went into backend work: serverless pipelines, CI/CD automation,
+                and systems that need to respond in real time.
               </p>
               <p className="mt-6 text-base leading-relaxed text-muted">
-                AWS Certified Cloud Practitioner (2026). Core stack: Python, C++, SQL, FastAPI,
-                PostgreSQL, SQLAlchemy, AWS.
+                Python and FastAPI are where I'm most at home, backed by PostgreSQL and
+                SQLAlchemy, with AWS for everything that needs to run in production. I'm also an
+                AWS Certified Cloud Practitioner.
               </p>
 
               <h3 className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-muted">

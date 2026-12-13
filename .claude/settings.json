@@ -20,7 +20,10 @@
       "Bash(node skills-check3.mjs)",
       "Bash(node skills-row.mjs)",
       "Bash(node skills-hover-colors.mjs)",
-      "Bash(node skills-hover-colors2.mjs)"
+      "Bash(node skills-hover-colors2.mjs)",
+      "Bash(curl -sI http://localhost:5173/Sree_Keerthi_Gattu_Resume.pdf)",
+      "Bash(node hero-buttons.mjs)",
+      "Bash(node copy-check.mjs)"
     ]
   }
 }
