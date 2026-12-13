@@ -59,11 +59,17 @@ export default function Achievements() {
             target="_blank"
             rel="noreferrer"
             variants={childVariants}
-            className="group bg-ink p-8 transition-colors duration-300 hover:bg-surface md:p-10"
+            className="group relative overflow-hidden bg-ink p-8 transition-colors duration-300 hover:bg-surface md:p-10"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted group-hover:text-paper">
-              {s.platform}
-            </p>
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-paper transition-transform duration-300 group-hover:scale-x-100" />
+            <div className="flex items-center justify-between">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted group-hover:text-paper">
+                {s.platform}
+              </p>
+              <span className="font-mono text-xs text-muted opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                ↗
+              </span>
+            </div>
             <p className="mt-6 font-mono text-6xl font-medium tracking-tight text-paper md:text-7xl">
               <CountUp to={Number(s.metric.replace(/,/g, ''))} />
             </p>
