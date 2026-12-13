@@ -1,18 +1,32 @@
 import { motion } from 'framer-motion';
 import { Section, childVariants } from './Section';
 
-const groups: { label: string; items: string[] }[] = [
-  { label: 'Languages', items: ['Python', 'C++', 'SQL'] },
+const groups: { label: string; items: string[]; hover: string }[] = [
+  {
+    label: 'Languages',
+    items: ['Python', 'C++', 'SQL'],
+    hover: 'hover:border-sky-400 hover:text-sky-300',
+  },
   {
     label: 'Frameworks / Libraries',
     items: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'APScheduler', 'scikit-learn', 'Streamlit'],
+    hover: 'hover:border-violet-400 hover:text-violet-300',
   },
-  { label: 'Databases', items: ['PostgreSQL', 'MySQL'] },
+  {
+    label: 'Databases',
+    items: ['PostgreSQL', 'MySQL'],
+    hover: 'hover:border-emerald-400 hover:text-emerald-300',
+  },
   {
     label: 'Cloud',
     items: ['AWS Lambda', 'CloudFormation', 'SAM', 'CodePipeline', 'DynamoDB', 'API Gateway'],
+    hover: 'hover:border-amber-400 hover:text-amber-300',
   },
-  { label: 'Tools', items: ['Git', 'GitHub', 'REST APIs'] },
+  {
+    label: 'Tools',
+    items: ['Git', 'GitHub', 'REST APIs'],
+    hover: 'hover:border-pink-400 hover:text-pink-300',
+  },
 ];
 
 export default function Skills() {
@@ -32,7 +46,7 @@ export default function Skills() {
               {g.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-hairline bg-ink px-3 py-1.5 font-mono text-xs text-paper/85 transition-all duration-200 hover:border-paper hover:bg-paper hover:text-ink"
+                  className={`rounded-full border border-hairline bg-ink px-3 py-1.5 font-mono text-xs text-paper/85 transition-all duration-200 ${g.hover}`}
                 >
                   {item}
                 </li>
