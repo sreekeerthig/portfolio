@@ -31,7 +31,7 @@ export function Nav() {
         }`}
       >
         <a href="#top" className="font-serif text-lg tracking-tight text-paper">
-          SG
+          SK
         </a>
         <ul className="hidden gap-8 sm:flex">
           {links.map((l) => (
